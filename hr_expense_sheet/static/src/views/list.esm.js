@@ -19,21 +19,12 @@ patch(ExpenseListController.prototype, {
             records.some((record) => !record.data.sheet_id)
         );
     },
-    displaySubmit() {
+    _displayAction(action) {
         const records = this.model.root.selection;
         return (
-            super.displaySubmit() && records.every((record) => !record.data.sheet_id)
+            super._displayAction(action) &&
+            records.every((record) => !record.data.sheet_id)
         );
-    },
-    displayApprove() {
-        const records = this.model.root.selection;
-        return (
-            super.displayApprove() && records.every((record) => !record.data.sheet_id)
-        );
-    },
-    displayPost() {
-        const records = this.model.root.selection;
-        return super.displayPost() && records.every((record) => !record.data.sheet_id);
     },
     async action_show_expenses_to_submit() {
         const records = this.model.root.selection;
